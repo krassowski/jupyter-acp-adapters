@@ -9,7 +9,7 @@ Use [Claude Code](https://code.claude.com/docs) in [Jupyter AI](https://jupyter-
    ```
 3. Start JupyterLab and select Claude in the chat.
 
-The first time Claude starts, this package downloads [claude-agent-acp](https://github.com/agentclientprotocol/claude-agent-acp) from npm (11 MB). To download it earlier, for example when you build a container image, run:
+The first time Claude starts, this package downloads [claude-agent-acp](https://github.com/agentclientprotocol/claude-agent-acp) from npm (5 MB). To download it earlier, for example when you build a container image, run:
 
 ```bash
 python -m jupyter_claude_acp

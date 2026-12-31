@@ -28,6 +28,8 @@ def env(tmp_path, commands, monkeypatch):
         "USERPROFILE": str(tmp_path),
         "CODEX_HOME": str(tmp_path / "codex"),
         "JUPYTER_DATA_DIR": str(tmp_path / "jupyter"),
+        # On Windows, the default cache is not in the home folder.
+        "npm_config_cache": str(tmp_path / "npm"),
         "NO_BROWSER": "1",
     }
     (tmp_path / "codex").mkdir()

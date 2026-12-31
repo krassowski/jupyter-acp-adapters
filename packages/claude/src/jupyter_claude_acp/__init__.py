@@ -32,7 +32,7 @@ def install() -> Path:
     folder = adapter_folder()
     if (folder / ENTRY).is_file():
         return folder / ENTRY
-    print("claude-agent-acp: installing the adapter from npm (11 MB)", file=sys.stderr)
+    print("claude-agent-acp: installing the adapter from npm (5 MB)", file=sys.stderr)
     folder.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(
         dir=folder.parent, prefix=".install-"
@@ -42,7 +42,15 @@ def install() -> Path:
         for name in ("package.json", "package-lock.json"):
             shutil.copy(PINNED / name, target)
         # The optional packages are copies of Claude Code, and the user has one.
-        options = ["--omit=optional", "--ignore-scripts", "--no-audit", "--no-fund"]
+        # The adapter does not load the peer packages, and Windows needs a minute
+        # or more to write their 8,000 files.
+        options = [
+            "--omit=optional",
+            "--omit=peer",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+        ]
         # Standard output carries the protocol, so npm writes to standard error.
         npm(
             ["ci", *options],

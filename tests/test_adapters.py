@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -162,14 +163,10 @@ class TestCodex:
         assert REPLY in "".join(messages)
 
 
-@pytest.mark.parametrize(
-    "agent, module", [("claude", "claude"), ("codex", "codex"), ("pi", "pi")]
-)
-def test_jupyter_ai_finds_the_agent(agent, module, env, fake_agent):
+@pytest.mark.parametrize("agent", ["claude", "codex", "pi"])
+def test_jupyter_ai_finds_the_agent(agent, env, fake_agent):
+    if agent == "pi" and os.name == "nt":
+        pytest.skip("Jupyter AI needs pi.exe, and the fake Pi is a .cmd file")
     fake_agent(agent)
-    code = f"import jupyter_ai_acp_client.acp_personas.{module}"
-    subprocess.run(
-        [sys.executable, "-c", code],
-        env=env,
-        check=True,
-    )
+    code = f"import jupyter_ai_acp_client.acp_personas.{agent}"
+    subprocess.run([sys.executable, "-c", code], env=env, check=True)
