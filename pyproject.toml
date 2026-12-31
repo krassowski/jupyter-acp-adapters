@@ -1,0 +1,9 @@
+# Only the settings of the tools: the packages are in packages/.
+[dependency-groups]
+lint = ["pre-commit>=4"]
+test = ["jupyter-ai-acp-client>=0.4", "pytest"]
+release = ["build", "nodejs-wheel-binaries>=22", "twine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]

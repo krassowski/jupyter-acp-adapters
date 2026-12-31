@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jupyter-pi-acp"
+description = "Use Pi in Jupyter AI without installing Node.js"
+readme = "README.md"
+requires-python = ">=3.11"
+# The other licenses are for the adapter and its dependencies.
+license = "BSD-3-Clause AND Apache-2.0 AND ISC AND MIT"
+license-files = ["LICENSE", "src/*/adapter/node_modules/**/LICENSE*", "src/*/adapter/node_modules/**/license*"]
+authors = [{ name = "Michal Krassowski" }]
+keywords = ["jupyter", "acp", "agent-client-protocol", "pi"]
+classifiers = [
+    "Framework :: Jupyter",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = ["nodejs-wheel-binaries>=22"]
+dynamic = ["version"]
+
+[project.urls]
+Source = "https://github.com/krassowski/jupyter-acp-adapters"
+Issues = "https://github.com/krassowski/jupyter-acp-adapters/issues"
+
+[project.scripts]
+pi-acp = "jupyter_pi_acp:main"
+
+# The package has the same version as its adapter.
+[tool.hatch.version]
+path = "src/jupyter_pi_acp/adapter/package.json"
+pattern = '"pi-acp": "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jupyter_pi_acp"]
+
+# Git ignores this folder, so hatch needs it listed. scripts/vendor.py creates it.
+[tool.hatch.build]
+artifacts = ["src/*/adapter/node_modules"]

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jupyter-claude-acp"
+description = "Use Claude Code in Jupyter AI without installing Node.js"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Michal Krassowski" }]
+keywords = ["jupyter", "acp", "agent-client-protocol", "claude"]
+classifiers = [
+    "Framework :: Jupyter",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = ["jupyter_core", "nodejs-wheel-binaries>=22"]
+dynamic = ["version"]
+
+[project.urls]
+Source = "https://github.com/krassowski/jupyter-acp-adapters"
+Issues = "https://github.com/krassowski/jupyter-acp-adapters/issues"
+
+[project.scripts]
+claude-agent-acp = "jupyter_claude_acp:main"
+
+# The package has the same version as its adapter.
+[tool.hatch.version]
+path = "src/jupyter_claude_acp/adapter/package.json"
+pattern = '"@agentclientprotocol/claude-agent-acp": "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jupyter_claude_acp"]
+
