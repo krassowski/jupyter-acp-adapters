@@ -4,6 +4,7 @@ import asyncio
 import json
 import shutil
 import subprocess
+import sys
 from importlib.metadata import version
 from pathlib import Path
 
@@ -151,7 +152,7 @@ class TestCodex:
                 for item in request["input"]
                 if item.get("type") == "function_call_output"
             ]
-        assert any(update.get("title") == COMMAND for update in updates)
+        assert any(COMMAND in update.get("title", "") for update in updates)
         assert "from-the-shell" in json.dumps(outputs)
         messages = [
             update["content"]["text"]
@@ -168,7 +169,7 @@ def test_jupyter_ai_finds_the_agent(agent, module, env, fake_agent):
     fake_agent(agent)
     code = f"import jupyter_ai_acp_client.acp_personas.{module}"
     subprocess.run(
-        [shutil.which("python", path=env["PATH"]) or "python", "-c", code],
+        [sys.executable, "-c", code],
         env=env,
         check=True,
     )

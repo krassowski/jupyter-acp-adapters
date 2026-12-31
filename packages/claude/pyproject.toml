@@ -37,4 +37,3 @@ pattern = '"@agentclientprotocol/claude-agent-acp": "(?P<version>[^"]+)"'
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/jupyter_claude_acp"]
-

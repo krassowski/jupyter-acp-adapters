@@ -9,7 +9,12 @@ readme = "README.md"
 requires-python = ">=3.11"
 # The other licenses are for the adapter and its dependencies.
 license = "BSD-3-Clause AND Apache-2.0 AND ISC AND MIT"
-license-files = ["LICENSE", "src/*/adapter/node_modules/**/LICENSE*", "src/*/adapter/node_modules/**/license*"]
+# hatchling reads ** as *, and Windows ignores the case, so LICENSE* and license* would match the same file.
+license-files = [
+    "LICENSE",
+    "src/*/adapter/node_modules/*/[Ll][Ii][Cc][Ee][Nn]*",
+    "src/*/adapter/node_modules/*/*/[Ll][Ii][Cc][Ee][Nn]*",
+]
 authors = [{ name = "Michal Krassowski" }]
 keywords = ["jupyter", "acp", "agent-client-protocol", "codex"]
 classifiers = [
